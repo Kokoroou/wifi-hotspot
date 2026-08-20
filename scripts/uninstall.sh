@@ -2,13 +2,27 @@
 
 set -euo pipefail
 
-SERVICE_NAME="wifi-hotspot.service"
-SERVICE_DST="/etc/systemd/system/${SERVICE_NAME}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+ENV_FILE="${PROJECT_ROOT}/.env"
 
 if [[ "$EUID" -ne 0 ]]; then
     echo "Error: Please run with sudo."
     exit 1
 fi
+
+if [[ ! -f "$ENV_FILE" ]]; then
+    echo "Error: .env file not found: $ENV_FILE"
+    echo "Copy .env.example to .env and configure it."
+    exit 1
+fi
+
+# shellcheck disable=SC1090
+source "$ENV_FILE"
+
+: "${SERVICE_NAME:?SERVICE_NAME is not set in .env}"
+
+SERVICE_DST="/etc/systemd/system/${SERVICE_NAME}"
 
 if ! command -v systemctl >/dev/null 2>&1; then
     echo "Error: Required command not found: systemctl"

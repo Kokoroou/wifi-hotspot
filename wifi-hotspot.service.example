@@ -9,9 +9,9 @@ User=root
 WorkingDirectory=@INSTALL_DIR@
 
 # Start the hotspot once after boot and stop it during shutdown
-ExecStartPre=/bin/sleep 300
-ExecStart=@INSTALL_DIR@/start_hotspot.sh
-ExecStop=@INSTALL_DIR@/stop_hotspot.sh
+ExecStartPre=@INSTALL_DIR@/scripts/wait_for_network.sh
+ExecStart=@INSTALL_DIR@/scripts/start_hotspot.sh
+ExecStop=@INSTALL_DIR@/scripts/stop_hotspot.sh
 RemainAfterExit=yes
 
 [Install]

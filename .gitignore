@@ -4,7 +4,8 @@
 !.env.example
 
 # Systemd service
-wifi-hotspot.service
+*.service
+!*.service.example
 
 # OS files
 .DS_Store
