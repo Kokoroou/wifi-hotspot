@@ -54,6 +54,34 @@ Connected devices can access services on the Mini PC using this address.
 sudo ./stop_hotspot.sh
 ```
 
+### 5. (Optional) Run automatically at boot
+
+Copy the example systemd service file:
+
+```bash
+cp wifi-hotspot.service.example wifi-hotspot.service
+```
+
+Install it as a systemd service. This replaces the `@INSTALL_DIR@`
+placeholder with the current project directory, then enables the
+service to run at boot:
+
+```bash
+sudo ./install.sh
+```
+
+To start it immediately without rebooting:
+
+```bash
+sudo systemctl start wifi-hotspot.service
+```
+
+To remove the service:
+
+```bash
+sudo ./uninstall.sh
+```
+
 ## Project Structure
 
 ```text
@@ -61,13 +89,18 @@ sudo ./stop_hotspot.sh
 ├── .env
 ├── .env.example
 ├── .gitignore
+├── install.sh
 ├── README.md
 ├── start_hotspot.sh
 ├── stop_hotspot.sh
-└── tech-stack.md
+├── tech-stack.md
+├── uninstall.sh
+├── wifi-hotspot.service
+└── wifi-hotspot.service.example
 ```
 
-> `.env` contains the Wi-Fi password and should never be committed.
+> `.env` and `wifi-hotspot.service` contain machine-specific config
+> and should never be committed.
 
 See [tech-stack.md](tech-stack.md) for implementation details and
 troubleshooting.

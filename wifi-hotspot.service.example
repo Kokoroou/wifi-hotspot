@@ -1,0 +1,18 @@
+[Unit]
+Description=Initialize WiFi hotspot at boot and clean up at shutdown
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=@INSTALL_DIR@
+
+# Start the hotspot once after boot and stop it during shutdown
+ExecStartPre=/bin/sleep 300
+ExecStart=@INSTALL_DIR@/start_hotspot.sh
+ExecStop=@INSTALL_DIR@/stop_hotspot.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

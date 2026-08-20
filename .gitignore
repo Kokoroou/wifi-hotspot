@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+# Systemd service
+wifi-hotspot.service
+
 # OS files
 .DS_Store
 Thumbs.db
