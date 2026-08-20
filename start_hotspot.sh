@@ -73,9 +73,11 @@ if [[ "$WIFI_STATE" == "unavailable" ]]; then
     exit 1
 fi
 
-# Check AP support.
-if ! iw list | grep -qE '^[[:space:]]*\* AP$'; then
-    echo "Error: Wi-Fi adapter does not support AP mode."
+# Check AP support using nmcli (more reliable than parsing iw list)
+WIFI_AP_SUPPORT=$(nmcli -f WIFI-PROPERTIES.AP device show "$WIFI_IFACE" 2>/dev/null | awk '/WIFI-PROPERTIES.AP:/ {print $2}')
+
+if [[ "$WIFI_AP_SUPPORT" != "yes" ]]; then
+    echo "Error: Wi-Fi adapter '$WIFI_IFACE' does not support AP mode."
     exit 1
 fi
 
